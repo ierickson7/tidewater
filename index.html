@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Tidewater nonograms</title>
-<meta name="description" content="Follow the numbers, find the animal, keep the card. Ten free picture-logic puzzles from the Pacific Northwest.">
-<meta property="og:title" content="Tidewater nonograms"><meta property="og:description" content="Follow the numbers, find the animal, keep the card. Ten free picture-logic puzzles from the Pacific Northwest.">
+<meta name="description" content="Follow the numbers, find the animal, keep the card. Twenty free picture-logic puzzles from the Pacific Northwest.">
+<meta property="og:title" content="Tidewater nonograms"><meta property="og:description" content="Follow the numbers, find the animal, keep the card. Twenty free picture-logic puzzles from the Pacific Northwest.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ierickson7.github.io/tidewater/"><meta property="og:image" content="https://ierickson7.github.io/tidewater/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
@@ -34,6 +34,7 @@ h1{font-size:clamp(32px,5vw,48px)}
 #grid{display:grid;user-select:none;-webkit-user-select:none;margin:auto}
 .k{font-weight:800;font-size:clamp(13px,3.4vw,17px);line-height:1.15;display:flex;justify-content:flex-end;font-variant-numeric:tabular-nums}
 .k.v{flex-direction:column;align-items:center;padding-bottom:5px}.k.h{align-items:center;gap:6px;padding-right:7px}
+@media(max-width:520px){.board{padding:12px 8px;margin-inline:-10px;width:calc(100% + 20px)}.big-n .k.h{gap:4px;padding-right:4px}.big-n .k{font-size:13px;letter-spacing:-.5px}}
 .k.ok{color:#7497a3;text-decoration:line-through}
 .k.on{color:#c23a1b}
 .c{aspect-ratio:1;background:#fff;border:solid var(--line);border-width:0 1px 1px 0;touch-action:none;cursor:pointer;position:relative;border-radius:0;padding:0;min-height:0}
@@ -65,7 +66,7 @@ h1{font-size:clamp(32px,5vw,48px)}
 <path d="M150 640h90M420 660h140M860 645h120M1010 672h80" stroke="#8fc1cb" stroke-width="5" stroke-linecap="round"/>
 </svg>
 <div class="wrap">
-<h1>Tidewater nonograms</h1><p>Follow the numbers, find the animal, keep the card.</p>
+<h1>Tidewater nonograms</h1><p>Follow the numbers, find the picture, keep the card.</p>
 <div class="play">
 <section class="board" aria-label="Puzzle">
 <div class="bar"><h2 id="name">Puzzle</h2><span id="clock">0:00</span></div>
@@ -77,6 +78,7 @@ h1{font-size:clamp(32px,5vw,48px)}
 <button class="go" id="teach" style="width:100%">Show me an example game</button>
 <div class="ex"><b>3 1</b><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i class="f"></i></div>
 <ol><li>Each number is a run of filled squares. “3 1” means three in a row, a gap, then one.</li>
+<li>A gap is one or more empty squares. The clue never tells you how many.</li>
 <li>Clues on the left are for rows. Clues on top are for columns, read top to bottom.</li>
 <li>Mark squares you know are empty with an X. Drag to do several at once.</li>
 <li>You never need to guess. Every puzzle can be worked out one line at a time.</li></ol>
@@ -88,6 +90,7 @@ h1{font-size:clamp(32px,5vw,48px)}
 .bh{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
 .bh h2{font-size:32px}.bh p{margin:0;font-weight:700}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:14px}
+#cards h3{grid-column:1/-1;font-size:22px;margin-top:10px}
 .card{display:flex;flex-direction:column;text-align:left;padding:10px;border-radius:14px;background:var(--paper);color:var(--ink);gap:6px;font-weight:700;line-height:1.25}
 .card svg,.big svg{width:100%;display:block;border-radius:8px;aspect-ratio:1}
 .card b{font:400 17px/1.1 "Paytone One",sans-serif}.card small{font-size:14px}
@@ -117,7 +120,7 @@ dialog::backdrop{background:#062635d9}
 <script>
 {
 /*PUZZLES*/
-const PAL={o:'#f0703c',w:'#fff4e2',y:'#f2c230',k:'#16242c',b:'#7d5438',t:'#dcb48a',r:'#e23f35',g:'#4d8a5b',h:'#5f86a8',p:'#c2476b'};
+const PAL={o:'#f0703c',w:'#fff4e2',y:'#f2c230',k:'#16242c',b:'#7d5438',t:'#dcb48a',r:'#e23f35',g:'#4d8a5b',h:'#5f86a8',p:'#c2476b',s:'#8795a1',d:'#23594a',n:'#27466b'};
 const P=[
 {id:'star',n:'Ochre sea star',r:'Common',bg:'#8fd0d6',f:'Pulls mussel shells open with hundreds of tiny tube feet.',a:['..o..','ooooo','.ooo.','oo.oo','o...o']},
 {id:'clam',n:'Butter clam',r:'Common',bg:'#5aa7b8',f:'Can live for more than 20 years buried in a gravel beach.',a:['.www.','wwtww','wtwtw','.wtw.','..w..']},
@@ -128,7 +131,17 @@ const P=[
 {id:'bear',n:'Black bear',r:'Rare',bg:'#7db58a',f:'Not always black. Its coat can be brown, cinnamon or blond.',a:['kk......kk','kkk.kk.kkk','kkkkkkkkkk','.kkkkkkkk.','.kwkkkkwk.','.kkkttkkk.','.kkttttkk.','.kkttkttk.','..kttttk..','...tttt...']},
 {id:'octo',n:'Giant Pacific octopus',r:'Rare',bg:'#1f6f86',f:'Has three hearts and blue blood.',a:['...pppp...','..pppppp..','..pppppp..','..pwppwp..','..pkppkp..','..pppppp..','.pppppppp.','pp.pppp.pp','p..p..p..p','pp.p..p.pp']},
 {id:'orca',n:'Orca',r:'Rare',bg:'#8cc9dc',f:'Also called the killer whale, it is really the largest dolphin.',a:['....k.....','....kk....','..kkkkk..k','.kkkkkkkkk','kkwwkkkkk.','kkkkkkkkkk','.wwwwkk..k','..wwkk....','..kkk.....','..k.......']},
-{id:'squatch',n:'Sasquatch',r:'Legendary',bg:'#f0b95a',f:'Often reported. Never confirmed. Now in your binder.',a:['...bbbb...','..bbbbbb..','..bttttb..','..bkttkb..','..bbttbb..','.bbbbbbbb.','bbbbbbbbbb','bb.bbbb.bb','bb.bbbb.bb','..bb..bb..']}];
+{id:'squatch',n:'Sasquatch',r:'Legendary',bg:'#f0b95a',f:'Often reported. Never confirmed. Now in your binder.',a:['...bbbb...','..bbbbbb..','..bttttb..','..bkttkb..','..bbttbb..','.bbbbbbbb.','bbbbbbbbbb','bb.bbbb.bb','bb.bbbb.bb','..bb..bb..']},
+{id:'umb',set:1,n:'Umbrella',r:'Uncommon',bg:'#7f9fb0',f:'Plenty of Seattle locals skip it and just wear a hood.',a:'...rr... ..rrrr.. rrwrrwrr r..rk..r ....k... ....k... ..k.k... ..kkk...'.split(' ')},
+{id:'cup',set:1,n:'Cup of coffee',r:'Uncommon',bg:'#a9663f',f:'The first Starbucks opened in Seattle in 1971.',a:'..w.w... .w.w.... ..w.w... wwwwww.. wbbbbwww wwwwww.w wwwwwwww .wwww...'.split(' ')},
+{id:'fir',set:1,n:'Douglas-fir',r:'Rare',bg:'#cfe3e6',f:'Not a true fir, which is why its name is often written with a hyphen.',a:'....dd.... ...dddd... ....dd.... ...dddd... ..dddddd.. ...dddd... ..dddddd.. .dddddddd. dddddddddd ....bb....'.split(' ')},
+{id:'light',set:1,n:'Lighthouse',r:'Rare',bg:'#2c4a78',f:'Cape Disappointment Light has guarded the mouth of the Columbia since 1856.',a:'....rr.... ...rrrr... yy.y..y.yy ...ssss... ....ww.... ....rr.... ...wwww... ...rrrr... ..wwwwww.. ssssssssss'.split(' ')},
+{id:'apple',set:1,n:'Washington apple',r:'Rare',bg:'#f3dca4',f:'Washington grows more apples than any other state.',a:'.....bb... ....b.gg.. ..rrrbrrr. .rrrrrrrrr .rwrrrrrrr .rwrrrrrrr .rrrrrrrrr ..rrrrrrr. ..rrrrrrr. ...rr.rr..'.split(' ')},
+{id:'tril',set:1,n:'Trillium',r:'Rare',bg:'#2f6650',f:'This forest flower can take seven years or more to bloom.',a:'....ww.... ...wwww... ...wwww... ....ww.... g..wyyw..g ggwwyywwgg .wwwggwww. wwwwggwwww wwwg..gwww .w..gg..w.'.split(' ')},
+{id:'chant',set:1,n:'Golden chanterelle',r:'Rare',bg:'#3b5a4a',f:'The Pacific golden chanterelle is Oregon’s state mushroom.',a:'.oo......oo. oooooooooooo oyoooooooyoo .oooooooooo. ..oyoyoyoo.. ...oyoyoo... ....oyoo.... ....yoyo.... ....yyyo.... ...yyyy..... .g.yyyy..g.. gggggggggggg'.split(' ')},
+{id:'sail',set:1,n:'Sailboat',r:'Rare',bg:'#8cc9dc',f:'On summer Tuesdays, Seattle sailors race the Duck Dodge on Lake Union.',a:'.....k...... .....kw..... ....wkww.... ....wkww.... ...wwkwww... ...wwkwww... ..wwwkwwww.. ..wwwkwwwww. .....k...... rrrrrrrrrrrr .rrrrrrrrrr. hh.hhhh.hhhh'.split(' ')},
+{id:'rain',set:1,n:'Mount Rainier',r:'Legendary',bg:'#f7b89a',f:'At 14,410 feet, it is the tallest mountain in Washington.',a:'......www...... .....wwwww..... ....wwwwwww.... ....wwswwwww... ...wwswwwsww... ...wswwwswwww.. ..wwsswwwsswww. ..sswsswssswss. .sssssssssssss. sssssssssssssss .d...dd...d..dd dd..ddddd.ddddd ddddddddddddddd h.hhhhh.hhhh.hh hhhhh.hhhhhh.hh'.split(' ')},
+{id:'ferry',set:1,n:'Island ferry',r:'Legendary',bg:'#a8d8e8',f:'Washington runs the largest ferry system in the United States.',a:'.......gg...... .......ww...... ...wwwwwwwww... ...wkkwkkwkk... .wwwwwwwwwwwww. .ww.www.www.ww. .wwwwwwwwwwwww. ggggggggggggggg nnn...nnn...nnn nnnnnnnnnnnnnnn .nnnnnnnnnnnnn. ..nnnnnnnnnnn.. hh.hhhh.hhhh.hh .hhh.hhhh.hhhh. hhhhhhhhhhhhhhh'.split(' ')}];
 /*END*/
 const $=i=>document.getElementById(i),runs=l=>{const o=[];let n=0;for(const x of [...l,0])x?n++:n&&(o.push(n),n=0);return o.length?o:[0]};
 const KEY='tidewater-v1';
@@ -145,8 +158,8 @@ function open(i){
   const sol=p.a.map(l=>[...l].map(c=>c!=='.'));
   R=sol.map(runs);C=sol.map((_,c)=>runs(sol.map(r=>r[c])));
   G=S.grids[p.id]?.length===N*N?S.grids[p.id]:Array(N*N).fill(0);S.grids[p.id]=G;S.secs[p.id]??=0;
-  $('grid').style.cssText=`grid-template-columns:auto repeat(${N},minmax(0,1fr));max-width:${N===5?360:N===8?440:512}px`;
-  $('grid').innerHTML='<div></div>'+C.map((k,c)=>`<div class="k v" id="v${c}">${k.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')+R.map((k,r)=>`<div class="k h" id="h${r}">${k.map(x=>`<span>${x}</span>`).join('')}</div>`+C.map((_,c)=>`<button class="c${r?'':' t'}${c?'':' l'}${(c+1)%5&&c<N-1?'':' r5'}${(r+1)%5&&r<N-1?'':' b5'}" data-i="${r*N+c}" tabindex="${r+c?-1:0}"></button>`).join('')).join('');
+  $('grid').style.cssText=`grid-template-columns:auto repeat(${N},minmax(0,1fr));max-width:${N===5?360:N===8?440:N<15?512:540}px`;
+  $('grid').className=N>10?'big-n':'';$('grid').innerHTML='<div></div>'+C.map((k,c)=>`<div class="k v" id="v${c}">${k.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')+R.map((k,r)=>`<div class="k h" id="h${r}">${k.map(x=>`<span>${x}</span>`).join('')}</div>`+C.map((_,c)=>`<button class="c${r?'':' t'}${c?'':' l'}${(c+1)%5&&c<N-1?'':' r5'}${(r+1)%5&&r<N-1?'':' b5'}" data-i="${r*N+c}" tabindex="${r+c?-1:0}"></button>`).join('')).join('');
   $('name').textContent=S.cards[p.id]?p.n:`${p.r} card, ${N} by ${N}`;$('clock').textContent=time(S.secs[p.id]);
   $('say').textContent=G.some(Boolean)?'Picked up where you left off.':'Start with the biggest numbers.';
   paint();binder();save();
@@ -171,12 +184,13 @@ function win(){
 }
 function binder(){
   const n=P.filter(p=>S.cards[p.id]).length;$('count').textContent=`${n} of ${P.length} cards found`;
-  $('cards').innerHTML=P.map((p,i)=>{const s=S.cards[p.id],c=i===S.cur?' cur':'';return s?`<button class="card${c}" data-c="${i}">${art(p)}<b>${p.n}</b><small>${p.r}, best ${time(s)}</small></button>`:`<button class="card no${c}" data-c="${i}"><span class="q">?</span><b>${p.r}</b><small>${p.a.length} by ${p.a.length}${S.grids[p.id]?.some(Boolean)?', in progress':''}</small></button>`}).join('');
+  const one=(p,i)=>{const s=S.cards[p.id],c=i===S.cur?' cur':'';return s?`<button class="card${c}" data-c="${i}">${art(p)}<b>${p.n}</b><small>${p.r}, best ${time(s)}</small></button>`:`<button class="card no${c}" data-c="${i}"><span class="q">?</span><b>${p.r}</b><small>${p.a.length} by ${p.a.length}${S.grids[p.id]?.some(Boolean)?', in progress':''}</small></button>`};
+  $('cards').innerHTML=['Animals','Places and things'].map((t,k)=>`<h3>${t}</h3>`+P.map((p,i)=>(p.set||0)===k?one(p,i):'').join('')).join('');
 }
 function show(i,fresh){
   const p=P[i],nx=P.findIndex(q=>!S.cards[q.id]);
   $('big').className='big '+p.r;
-  $('big').innerHTML=`${art(p)}<h3 id="dt">${p.n}</h3><div class="r">${fresh?'New card. ':''}${p.r}, solved in ${time(S.cards[p.id])}</div><p>${p.f}</p>${nx<0?'<p><b>Set complete. You found all ten.</b></p>':''}<div class="acts">${nx<0?'':`<button class="go" data-n="${nx}">Next puzzle</button>`}<button data-a="${i}">Play again</button><button data-s="${i}">Share result</button><button data-x>Close</button></div>`;
+  $('big').innerHTML=`${art(p)}<h3 id="dt">${p.n}</h3><div class="r">${fresh?'New card. ':''}${p.r}, solved in ${time(S.cards[p.id])}</div><p>${p.f}</p>${nx<0?`<p><b>You found all ${P.length} cards.</b></p>`:''}<div class="acts">${nx<0?'':`<button class="go" data-n="${nx}">Next puzzle</button>`}<button data-a="${i}">Play again</button><button data-s="${i}">Share result</button><button data-x>Close</button></div>`;
   if(!$('dlg').open)$('dlg').showModal();
 }
 const reset=i=>{const id=P[i].id;S.grids[id]=null;S.secs[id]=0;open(i)};
@@ -228,7 +242,7 @@ const LR=[[1],[3],[5],[1,1],[1,1]],LC=[[1],[4],[3],[4],[1]],LS=[
 {t:'<b>The third row says 5.</b> The grid is 5 wide, so the whole row must be filled.',h:['r2'],f:[10,11,12,13,14]},
 {t:'<b>The first and last columns say 1.</b> Each already has its one square, so everything else in them is empty. Mark those with an X.',h:['c0','c4'],x:[0,5,15,20,4,9,19,24]},
 {t:'<b>The second row says 3.</b> The Xs leave exactly three open squares, so fill them all.',h:['r1'],f:[6,7,8]},
-{t:'<b>The bottom two rows say 1 1.</b> That is one square, a gap, then one square. With three open squares, only one arrangement fits: fill, gap, fill.',h:['r3','r4'],f:[16,18,21,23],x:[17,22]},
+{t:'<b>The bottom two rows say 1 1.</b> That is one square, a gap of at least one, then one square. With three open squares, only one arrangement fits: fill, gap, fill.',h:['r3','r4'],f:[16,18,21,23],x:[17,22]},
 {t:'<b>The middle column says 3.</b> It has two filled squares, and the ones below are marked X. The third must go at the top.',h:['c2'],f:[2]},
 {t:'<b>The top row says 1,</b> and it has its one square. Mark the last two with an X. Every clue now matches.',h:['r0'],x:[1,3]},
 {t:'<b>Solved. It is a little cabin with a door.</b> You never had to guess: each step made the next one possible. Now try the sea star.',end:1}];
