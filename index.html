@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Tidewater nonograms</title>
+<meta name="description" content="Follow the numbers, find the animal, keep the card. Ten free picture-logic puzzles from the Pacific Northwest.">
+<meta property="og:title" content="Tidewater nonograms"><meta property="og:description" content="Follow the numbers, find the animal, keep the card. Ten free picture-logic puzzles from the Pacific Northwest.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ierickson7.github.io/tidewater/"><meta property="og:image" content="https://ierickson7.github.io/tidewater/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#f9cdb0"><meta name="apple-mobile-web-app-title" content="Tidewater">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Paytone+One&display=swap">
+<style>
+:root{color-scheme:light;--sea:#0d4a63;--deep:#083448;--mist:#d5e8ea;--paper:#fffdf7;--ink:#0b2f40;--coral:#ff6f4f;--line:#9dbcc4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:#fff;font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Paytone One","Arial Black",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:800 16px "Nunito Sans",system-ui,sans-serif;min-height:44px;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--mist);color:var(--ink)}
+button:focus-visible,.c:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--coral);color:#2b0c04}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:relative;padding:26px 16px 40px;color:var(--ink);background:linear-gradient(#f9cdb0,#f4e3cf 60%,#cfe4e6)}
+.top>svg{position:absolute;inset:0;width:100%;height:100%}
+.wrap{position:relative;max-width:1120px;margin:auto}
+h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:6px 0 20px;max-width:46ch;font-weight:700}
+.play{display:grid;gap:20px;justify-items:center}
+.board{background:var(--paper);color:var(--ink);border-radius:18px;padding:14px;width:100%;max-width:540px;box-shadow:0 10px 0 #08344866}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.bar h2{font-size:22px}.bar span{font-weight:800;font-variant-numeric:tabular-nums}
+#grid{display:grid;user-select:none;-webkit-user-select:none;margin:auto}
+.k{font-weight:800;font-size:clamp(13px,3.4vw,17px);line-height:1.15;display:flex;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.k.v{flex-direction:column;align-items:center;padding-bottom:5px}.k.h{align-items:center;gap:6px;padding-right:7px}
+.k.ok{color:#7497a3;text-decoration:line-through}
+.k.on{color:#c23a1b}
+.c{aspect-ratio:1;background:#fff;border:solid var(--line);border-width:0 1px 1px 0;touch-action:none;cursor:pointer;position:relative;border-radius:0;padding:0;min-height:0}
+.c.t{border-top-width:2px}.c.l{border-left-width:2px}.c.r5{border-right:2px solid var(--ink)}.c.b5{border-bottom:2px solid var(--ink)}
+.c.t{border-top-color:var(--ink)}.c.l{border-left-color:var(--ink)}
+.c.f{background:var(--ink)}
+.c.m::before,.c.m::after{content:"";position:absolute;left:25%;right:25%;top:calc(50% - 1px);height:2px;background:#c23a1b;transform:rotate(45deg)}
+.c.m::after{transform:rotate(-45deg)}
+.c.hint{box-shadow:inset 0 0 0 3px var(--coral)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools button{flex:1 1 auto}
+.tools [aria-pressed=true]{background:var(--ink);color:#fff}
+#say{min-height:24px;margin:10px 0 0;font-weight:700;font-size:15px}
+.how{color:var(--ink);background:#ffffffd9;border-radius:18px;padding:18px;max-width:540px;width:100%}
+.how h2{font-size:20px;margin-bottom:8px}.how ol{margin:0;padding-left:20px}.how li{margin:6px 0}
+.ex{display:flex;align-items:center;gap:3px;margin:12px 0 4px;font-weight:800}.ex b{margin-right:8px}
+.ex i{width:28px;height:28px;border:1px solid var(--line);background:#fff}.ex i.f{background:var(--ink)}
+@media(min-width:900px){.play{grid-template-columns:minmax(0,540px) minmax(0,1fr);align-items:start;justify-content:center;gap:32px}}
+</style>
+<header class="top">
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="930" cy="150" r="62" fill="#fff3dc"/>
+<path d="M620 420 860 190q30-30 60 0l60 52 40-14 280 200v300H500z" fill="#a9c9d6"/><path d="M790 257l70-67q30-30 60 0l60 52-42 22-34-24-30 34-38-26z" fill="#fff"/>
+<path d="M0 400q160-120 320-60t330 30 550-20v450H0z" fill="#7fb0bf"/>
+<path d="M0 500q90-60 210-30t280 40 330-20 380 10v300H0z" fill="#3f8297"/>
+<path d="M0 600q300-30 600 0t600 0v200H0z" fill="#1d6580"/>
+<path d="M0 690q300-24 600 0t600 0v110H0z" fill="#0d4a63"/>
+<g id="trees" fill="#1f5a52"></g>
+<path d="M150 640h90M420 660h140M860 645h120M1010 672h80" stroke="#8fc1cb" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<div class="wrap">
+<h1>Tidewater nonograms</h1><p>Follow the numbers, find the animal, keep the card.</p>
+<div class="play">
+<section class="board" aria-label="Puzzle">
+<div class="bar"><h2 id="name">Puzzle</h2><span id="clock">0:00</span></div>
+<div id="grid"></div>
+<div class="tools"><button id="fill" aria-pressed="true">Fill</button><button id="mark" aria-pressed="false">Mark X</button><button id="undo">Undo</button><button id="hint">Hint</button><button id="clear">Clear</button></div>
+<p id="say" role="status"></p>
+</section>
+<section class="how"><h2>How to play</h2>
+<button class="go" id="teach" style="width:100%">Show me an example game</button>
+<div class="ex"><b>3 1</b><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i class="f"></i></div>
+<ol><li>Each number is a run of filled squares. “3 1” means three in a row, a gap, then one.</li>
+<li>Clues on the left are for rows. Clues on top are for columns, read top to bottom.</li>
+<li>Mark squares you know are empty with an X. Drag to do several at once.</li>
+<li>You never need to guess. Every puzzle can be worked out one line at a time.</li></ol>
+<p style="margin:10px 0 0;font-size:15px;font-weight:400">On a computer, right-click marks an X. Arrow keys move, space fills, X marks.</p></section>
+</div></div></header>
+
+<style>
+.bind{padding:36px 16px 56px}
+.bh{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.bh h2{font-size:32px}.bh p{margin:0;font-weight:700}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;text-align:left;padding:10px;border-radius:14px;background:var(--paper);color:var(--ink);gap:6px;font-weight:700;line-height:1.25}
+.card svg,.big svg{width:100%;display:block;border-radius:8px;aspect-ratio:1}
+.card b{font:400 17px/1.1 "Paytone One",sans-serif}.card small{font-size:14px}
+.card.no{background:var(--deep);color:var(--mist)}
+.card.cur{box-shadow:0 0 0 4px var(--coral)}
+.q{aspect-ratio:1;border-radius:8px;border:2px dashed #5d94a6;display:grid;place-items:center;font:400 44px "Paytone One",sans-serif;color:#7fb0bf}
+dialog{border:0;padding:0;background:none;width:min(340px,calc(100vw - 32px));color:var(--ink)}
+dialog::backdrop{background:#062635d9}
+.big{border-radius:20px;padding:16px;background:var(--paper);animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.big.Common{border:8px solid #9fc4cf}.big.Uncommon{border:8px solid #2f9c8c}.big.Rare{border:8px solid var(--coral)}.big.Legendary{border:8px solid #e8b02e}
+.big h3{font-size:28px;margin:14px 0 4px}.big p{margin:6px 0}.big .r{font-weight:800}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.acts button{flex:1 1 40%}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+</style>
+<main class="bind"><div class="wrap"><div class="bh"><h2>Your binder</h2><p id="count"></p></div><div id="cards"></div></div></main>
+<style>
+#lesson{width:min(400px,calc(100vw - 32px))}
+.les{background:var(--paper);border-radius:20px;padding:18px}
+.les h3{font-size:24px;margin-bottom:12px}
+#lg{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));max-width:270px;margin:auto}
+#lg .c{cursor:default}#lg .new{box-shadow:inset 0 0 0 3px var(--coral)}
+#lt{min-height:126px;margin:14px 0 0}
+</style>
+<dialog id="lesson" aria-labelledby="lh"><div class="les"><h3 id="lh">Example game</h3><div id="lg"></div><p id="lt" role="status"></p><div class="acts"><button id="lb">Back</button><button class="go" id="ln">Next step</button><button id="lx">Close</button></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div id="big"></div></dialog>
+
+<script>
+{
+/*PUZZLES*/
+const PAL={o:'#f0703c',w:'#fff4e2',y:'#f2c230',k:'#16242c',b:'#7d5438',t:'#dcb48a',r:'#e23f35',g:'#4d8a5b',h:'#5f86a8',p:'#c2476b'};
+const P=[
+{id:'star',n:'Ochre sea star',r:'Common',bg:'#8fd0d6',f:'Pulls mussel shells open with hundreds of tiny tube feet.',a:['..o..','ooooo','.ooo.','oo.oo','o...o']},
+{id:'clam',n:'Butter clam',r:'Common',bg:'#5aa7b8',f:'Can live for more than 20 years buried in a gravel beach.',a:['.www.','wwtww','wtwtw','.wtw.','..w..']},
+{id:'slug',n:'Banana slug',r:'Uncommon',bg:'#3d7d5a',f:'One of the largest land slugs in the world, up to about 10 inches.',a:['.....y.y','.....y.y','.....yyy','..yyyyky','.yyyyyyy','yyybyyyy','yybyybyy','yyyyyyy.']},
+{id:'owl',n:'Western screech-owl',r:'Uncommon',bg:'#2c4a78',f:'Its call is a run of whistles that speeds up like a bouncing ball.',a:['.b...b..','.bbbbb..','.ykbyk..','.bbobbb.','.btttbbb','..tttbbb','oooooooo','......bb']},
+{id:'salmon',n:'Sockeye salmon',r:'Uncommon',bg:'#9ad4e6',f:'Turns bright red with a green head on its way home to spawn.',a:['...r....','..rrr..r','.rrrr.rr','gkgrrrrr','gggrrrr.','.rrrrrrr','..rrr.rr','...r...r']},
+{id:'heron',n:'Great blue heron',r:'Rare',bg:'#f3c9a4',f:'Stands close to four feet tall but weighs only about five pounds.',a:['..hhh.....','oohkh.....','...hh.....','...hh.....','...hhhh...','..hhhhhhh.','..hhhhhhhh','...hhhhh..','....o.o...','...oo.oo..']},
+{id:'bear',n:'Black bear',r:'Rare',bg:'#7db58a',f:'Not always black. Its coat can be brown, cinnamon or blond.',a:['kk......kk','kkk.kk.kkk','kkkkkkkkkk','.kkkkkkkk.','.kwkkkkwk.','.kkkttkkk.','.kkttttkk.','.kkttkttk.','..kttttk..','...tttt...']},
+{id:'octo',n:'Giant Pacific octopus',r:'Rare',bg:'#1f6f86',f:'Has three hearts and blue blood.',a:['...pppp...','..pppppp..','..pppppp..','..pwppwp..','..pkppkp..','..pppppp..','.pppppppp.','pp.pppp.pp','p..p..p..p','pp.p..p.pp']},
+{id:'orca',n:'Orca',r:'Rare',bg:'#8cc9dc',f:'Also called the killer whale, it is really the largest dolphin.',a:['....k.....','....kk....','..kkkkk..k','.kkkkkkkkk','kkwwkkkkk.','kkkkkkkkkk','.wwwwkk..k','..wwkk....','..kkk.....','..k.......']},
+{id:'squatch',n:'Sasquatch',r:'Legendary',bg:'#f0b95a',f:'Often reported. Never confirmed. Now in your binder.',a:['...bbbb...','..bbbbbb..','..bttttb..','..bkttkb..','..bbttbb..','.bbbbbbbb.','bbbbbbbbbb','bb.bbbb.bb','bb.bbbb.bb','..bb..bb..']}];
+/*END*/
+const $=i=>document.getElementById(i),runs=l=>{const o=[];let n=0;for(const x of [...l,0])x?n++:n&&(o.push(n),n=0);return o.length?o:[0]};
+const KEY='tidewater-v1';
+let S={cards:{},grids:{},secs:{},cur:0},G,R,C,N,mode=1,hist=[],drag=null,done=false,focus=0;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const time=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const row=r=>G.slice(r*N,r*N+N).map(v=>v===1),col=c=>G.filter((_,i)=>i%N===c).map(v=>v===1);
+const art=p=>{const n=p.a.length;return `<svg viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges" role="img" aria-label="${p.n}"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="${p.bg}"/>`+p.a.map((l,y)=>[...l].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${PAL[c]}"/>`).join('')).join('')+'</svg>'};
+const same=(a,b)=>a.join()===b.join();
+
+function open(i){
+  S.cur=i;const p=P[i];N=p.a.length;done=false;hist=[];focus=0;
+  const sol=p.a.map(l=>[...l].map(c=>c!=='.'));
+  R=sol.map(runs);C=sol.map((_,c)=>runs(sol.map(r=>r[c])));
+  G=S.grids[p.id]?.length===N*N?S.grids[p.id]:Array(N*N).fill(0);S.grids[p.id]=G;S.secs[p.id]??=0;
+  $('grid').style.cssText=`grid-template-columns:auto repeat(${N},minmax(0,1fr));max-width:${N===5?360:N===8?440:512}px`;
+  $('grid').innerHTML='<div></div>'+C.map((k,c)=>`<div class="k v" id="v${c}">${k.map(x=>`<span>${x}</span>`).join('')}</div>`).join('')+R.map((k,r)=>`<div class="k h" id="h${r}">${k.map(x=>`<span>${x}</span>`).join('')}</div>`+C.map((_,c)=>`<button class="c${r?'':' t'}${c?'':' l'}${(c+1)%5&&c<N-1?'':' r5'}${(r+1)%5&&r<N-1?'':' b5'}" data-i="${r*N+c}" tabindex="${r+c?-1:0}"></button>`).join('')).join('');
+  $('name').textContent=S.cards[p.id]?p.n:`${p.r} card, ${N} by ${N}`;$('clock').textContent=time(S.secs[p.id]);
+  $('say').textContent=G.some(Boolean)?'Picked up where you left off.':'Start with the biggest numbers.';
+  paint();binder();save();
+}
+const cells=()=>$('grid').querySelectorAll('.c');
+function paint(){
+  cells().forEach((e,i)=>{e.classList.toggle('f',G[i]===1);e.classList.toggle('m',G[i]===2);e.setAttribute('aria-label',`Row ${(i/N|0)+1}, column ${i%N+1}, ${['empty','filled','marked X'][G[i]]}`)});
+  let all=true;
+  for(let j=0;j<N;j++){const a=same(runs(row(j)),R[j]),b=same(runs(col(j)),C[j]);$('h'+j).classList.toggle('ok',a);$('v'+j).classList.toggle('ok',b);all=all&&a&&b}
+  $('undo').disabled=!hist.length;
+  return all;
+}
+function light(i){document.querySelectorAll('.k.on').forEach(e=>e.classList.remove('on'));if(i!=null){$('h'+(i/N|0)).classList.add('on');$('v'+i%N).classList.add('on')}}
+function after(){if(paint())win();save()}
+function set(i,v){if(G[i]!==v){G[i]=v;return true}}
+function win(){
+  if(done)return;done=true;drag=null;const p=P[S.cur];
+  const old=S.cards[p.id];S.cards[p.id]=old?Math.min(old,S.secs[p.id]||1):S.secs[p.id]||1;
+  p.a.forEach((l,y)=>[...l].forEach((c,x)=>{const e=cells()[y*N+x];e.classList.remove('m');e.style.background=c==='.'?p.bg:PAL[c]}));
+  $('name').textContent=p.n;$('say').textContent=`Solved in ${time(S.secs[p.id])}.`;binder();save();
+  setTimeout(()=>show(S.cur,!old),650);
+}
+function binder(){
+  const n=P.filter(p=>S.cards[p.id]).length;$('count').textContent=`${n} of ${P.length} cards found`;
+  $('cards').innerHTML=P.map((p,i)=>{const s=S.cards[p.id],c=i===S.cur?' cur':'';return s?`<button class="card${c}" data-c="${i}">${art(p)}<b>${p.n}</b><small>${p.r}, best ${time(s)}</small></button>`:`<button class="card no${c}" data-c="${i}"><span class="q">?</span><b>${p.r}</b><small>${p.a.length} by ${p.a.length}${S.grids[p.id]?.some(Boolean)?', in progress':''}</small></button>`}).join('');
+}
+function show(i,fresh){
+  const p=P[i],nx=P.findIndex(q=>!S.cards[q.id]);
+  $('big').className='big '+p.r;
+  $('big').innerHTML=`${art(p)}<h3 id="dt">${p.n}</h3><div class="r">${fresh?'New card. ':''}${p.r}, solved in ${time(S.cards[p.id])}</div><p>${p.f}</p>${nx<0?'<p><b>Set complete. You found all ten.</b></p>':''}<div class="acts">${nx<0?'':`<button class="go" data-n="${nx}">Next puzzle</button>`}<button data-a="${i}">Play again</button><button data-s="${i}">Share result</button><button data-x>Close</button></div>`;
+  if(!$('dlg').open)$('dlg').showModal();
+}
+const reset=i=>{const id=P[i].id;S.grids[id]=null;S.secs[id]=0;open(i)};
+
+const at=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.c');return c?+c.dataset.i:null};
+$('grid').addEventListener('pointerdown',e=>{
+  const i=at(e);if(i==null||done||e.button===1)return;e.preventDefault();
+  const m=e.button===2?2:mode;drag={from:G[i],to:G[i]===m?0:m,id:e.pointerId};hist.push([...G]);focus=i;
+  try{$('grid').setPointerCapture(e.pointerId)}catch{}
+  set(i,drag.to);light(i);paint();
+});
+$('grid').addEventListener('pointermove',e=>{
+  const i=at(e);if(!drag){if(e.pointerType==='mouse')light(i);return}
+  if(e.pointerId!==drag.id||i==null)return;light(i);if(G[i]===drag.from&&set(i,drag.to))paint();
+});
+const up=()=>{if(drag){drag=null;after()}};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+$('grid').addEventListener('pointerleave',()=>{if(!drag)light()});
+$('grid').addEventListener('contextmenu',e=>e.preventDefault());
+$('grid').addEventListener('keydown',e=>{
+  let i=+e.target.dataset.i;if(isNaN(i))return;const d={ArrowLeft:i%N?-1:0,ArrowRight:i%N<N-1?1:0,ArrowUp:i>=N?-N:0,ArrowDown:i<N*N-N?N:0}[e.key];
+  if(d!=null){e.preventDefault();cells()[i].tabIndex=-1;i+=d;cells()[i].tabIndex=0;cells()[i].focus();light(i);return}
+  const m=e.key===' '||e.key==='Enter'?1:e.key.toLowerCase()==='x'?2:0;
+  if(m&&!done){e.preventDefault();hist.push([...G]);set(i,G[i]===m?0:m);after()}
+});
+const setMode=m=>{mode=m;$('fill').setAttribute('aria-pressed',m===1);$('mark').setAttribute('aria-pressed',m===2)};
+$('fill').onclick=()=>setMode(1);$('mark').onclick=()=>setMode(2);
+const put=g=>{G=g;S.grids[P[S.cur].id]=G};
+$('undo').onclick=()=>{if(hist.length&&!done){put(hist.pop());paint();save()}};
+$('clear').onclick=()=>{if(done)return reset(S.cur);hist.push([...G]);put(Array(N*N).fill(0));paint();save();$('say').textContent='Cleared. Undo brings it back.'};
+$('hint').onclick=()=>{
+  if(done)return;const a=P[S.cur].a.join(''),want=i=>a[i]!=='.';
+  let i=G.findIndex((v,i)=>v===1&&!want(i)||v===2&&want(i)),bad=i>=0;
+  if(!bad){const o=G.map((v,i)=>v!==1&&want(i)?i:-1).filter(i=>i>=0);i=o[Math.random()*o.length|0]}
+  if(i==null)return;hist.push([...G]);set(i,want(i)?1:2);$('say').textContent=bad?'Fixed one wrong square.':'Filled one square for you.';
+  after();if(!done){const e=cells()[i];e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),1500)}
+};
+$('cards').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;if(S.cards[P[i].id])show(i);else{open(i);$('name').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+$('dlg').onclick=async e=>{
+  const b=e.target.closest('button');if(e.target===$('dlg'))return $('dlg').close();if(!b)return;const d=b.dataset;
+  if(d.s!=null){const p=P[d.s];const text=`Tidewater nonograms: I found a ${p.r.toLowerCase()} card in ${time(S.cards[p.id])}. ${Object.keys(S.cards).length} of ${P.length} collected.`,url=location.origin+location.pathname;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);b.textContent='Copied'}}catch(x){if(x.name!=='AbortError')b.textContent='Could not share'}return}
+  $('dlg').close();if(d.n!=null)open(+d.n);if(d.a!=null)reset(+d.a);
+  if(d.n!=null||d.a!=null)$('name').scrollIntoView({block:'center'});
+};
+setInterval(()=>{if(!done&&G&&!document.hidden&&!$('lesson').open&&!$('dlg').open&&G.some(Boolean)){const id=P[S.cur].id;S.secs[id]++;$('clock').textContent=time(S.secs[id]);if(S.secs[id]%5===0)save()}},1000);
+/* Example game: each step has text, highlighted clues, squares to fill (f) and squares to X (x), as row*5+column */
+const LR=[[1],[3],[5],[1,1],[1,1]],LC=[[1],[4],[3],[4],[1]],LS=[
+{t:'Here is an empty puzzle. Numbers on the left describe rows, and numbers on top describe columns. Look for the biggest number first.'},
+{t:'<b>The third row says 5.</b> The grid is 5 wide, so the whole row must be filled.',h:['r2'],f:[10,11,12,13,14]},
+{t:'<b>The first and last columns say 1.</b> Each already has its one square, so everything else in them is empty. Mark those with an X.',h:['c0','c4'],x:[0,5,15,20,4,9,19,24]},
+{t:'<b>The second row says 3.</b> The Xs leave exactly three open squares, so fill them all.',h:['r1'],f:[6,7,8]},
+{t:'<b>The bottom two rows say 1 1.</b> That is one square, a gap, then one square. With three open squares, only one arrangement fits: fill, gap, fill.',h:['r3','r4'],f:[16,18,21,23],x:[17,22]},
+{t:'<b>The middle column says 3.</b> It has two filled squares, and the ones below are marked X. The third must go at the top.',h:['c2'],f:[2]},
+{t:'<b>The top row says 1,</b> and it has its one square. Mark the last two with an X. Every clue now matches.',h:['r0'],x:[1,3]},
+{t:'<b>Solved. It is a little cabin with a door.</b> You never had to guess: each step made the next one possible. Now try the sea star.',end:1}];
+let ls=0;
+const lesson=()=>{const g=Array(25).fill(0),st=LS[ls];LS.slice(0,ls+1).forEach(q=>{q.f?.forEach(i=>g[i]=1);q.x?.forEach(i=>g[i]=2)});
+  const now=new Set([...(st.f||[]),...(st.x||[])]),on=k=>st.h?.includes(k)?' on':'',sp=k=>k.map(x=>`<span>${x}</span>`).join('');
+  $('lg').innerHTML='<div></div>'+LC.map((k,c)=>`<div class="k v${on('c'+c)}">${sp(k)}</div>`).join('')+LR.map((k,r)=>`<div class="k h${on('r'+r)}">${sp(k)}</div>`+LC.map((_,c)=>{const i=r*5+c;return `<span class="c${r?'':' t'}${c?'':' l'}${c===4?' r5':''}${r===4?' b5':''}${g[i]===1?' f':g[i]===2&&!st.end?' m':''}${now.has(i)?' new':''}"${st.end?` style="background:${g[i]===1?(r<2?'#e23f35':'#7d5438'):'#9ad4e6'}"`:''}></span>`}).join('')).join('');
+  $('lt').innerHTML=st.t;$('lh').textContent=ls?`Example game, step ${ls} of ${LS.length-1}`:'Example game';$('lb').disabled=!ls;$('ln').textContent=st.end?'Start playing':'Next step'};
+$('teach').onclick=()=>{ls=0;lesson();$('lesson').showModal()};
+$('lb').onclick=()=>{if(ls){ls--;lesson()}};
+$('ln').onclick=()=>{if(LS[ls].end)$('lesson').close();else{ls++;lesson()}};
+$('lx').onclick=()=>$('lesson').close();
+$('trees').innerHTML=[[20,150],[70,110],[120,170],[175,120],[1010,120],[1060,170],[1115,130],[1170,180]].map(([x,h])=>[0,1,2].map(k=>`<path d="M${x} ${560-h+k*h*.22}l${h*(.16+k*.06)} ${h*.42}h${-h*(.32+k*.12)}z"/>`).join('')).join('');
+const start=d=>{const s=d?.cards?d:load();if(s?.cards)S={...S,...s};
+  const p=P[S.cur]||P[0];if(!P[S.cur])S.cur=0;
+  if(S.cards[p.id]&&S.grids[p.id]&&p.a.join('').replace(/[^.]/g,'1').replace(/\./g,'0')===S.grids[p.id].map(v=>v===1?1:0).join('')){const n=P.findIndex(q=>!S.cards[q.id]);n<0?reset(S.cur):open(n)}else open(S.cur)};
+start();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
